@@ -97,6 +97,8 @@ are on http://localhost:8080, the API reference at http://localhost:8080/api/doc
 | `PORT` | `8080` | HTTP port |
 | `CERTIFICATES_PUBLIC_URL` | `http://localhost:8080` | The address people open, with `https://` behind your TLS proxy |
 | `OPENASY_PRODUCTS` | | The install's other OpenAsy products, for the product switcher. Give every product the same value |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `CERTIFICATES_INGEST_TOKEN` | | Lets cron jobs, CI and collectors send certificates, and nothing else. An API token with the editor role works too |
 | `OPENASY_CERT_WARN_DAYS` | `30,14,7,1` | Expiry thresholds in days, largest first. Uptime reads the same variable, so give both the same value: its TLS checks fail at the critical one. `CERTIFICATES_WARN_DAYS` is still read, for now |
 | `OPENASY_ENDPOINTS` | | A YAML file of endpoints, shared with Uptime; see [From a file](#from-a-file) |
